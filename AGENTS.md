@@ -54,7 +54,7 @@ pnpm lint                      # trap linter (scripts/lint-plugin.mjs) + eslint
 pnpm lint:python               # ruff check .  (ruff is a uv tool, not a pnpm dep)
 pnpm lint:test                 # self-tests for the trap-linter rules
 pnpm format:check              # prettier (never formats .py — see .prettierignore)
-~/.hermes/hermes-agent/venv/bin/pytest tests/ -q   # 30 tests; system python3 has no pytest
+uv run --with pytest --with fastapi pytest tests/ -q   # pytest via uv; fastapi for plugin_api import
 ```
 
 - `tests/test_plugin_api.py` — unit tests; loads `plugin_api.py` via

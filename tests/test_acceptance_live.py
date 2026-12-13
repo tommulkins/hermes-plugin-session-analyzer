@@ -5,7 +5,7 @@ These assert the detail endpoint returns every analysis surface with the
 shape the UI consumes. Skips when no state.db exists (CI, fresh machines);
 on Tom's machine it always runs against live sessions.
 
-Run: ~/.hermes/hermes-agent/venv/bin/pytest tests/test_acceptance_live.py -v
+Run: uv run --with pytest --with fastapi pytest tests/test_acceptance_live.py -v
 """
 
 import importlib.util

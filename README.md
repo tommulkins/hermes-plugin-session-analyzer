@@ -188,7 +188,7 @@ hermes-plugin-session-analyzer/
 ### Tests
 
 ```bash
-~/.hermes/hermes-agent/venv/bin/pytest tests/ -q     # unit + acceptance
+uv run --with pytest --with fastapi pytest tests/ -q   # unit + acceptance (fastapi for imports)
 pnpm lint                                            # plugin lint gate (loader traps, packaged-CSS gaps)
 pnpm lint:test                                       # lint rule self-tests
 ```
