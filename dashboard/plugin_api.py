@@ -807,8 +807,7 @@ async def session_detail(session_id: str) -> dict:
                 f"SELECT m.session_id AS session_id, SUM(m.mx) AS chars FROM "
                 f"(SELECT session_id, MAX(LENGTH(COALESCE(reasoning,'')), "
                 f"LENGTH(COALESCE(reasoning_content,''))) AS mx FROM messages "
-                f"WHERE role = 'assistant' AND session_id IN ({ph}) "
-                f"GROUP BY session_id) m "
+                f"WHERE role = 'assistant' AND session_id IN ({ph})) m "
                 f"JOIN sessions s2 ON s2.id = m.session_id "
                 f"WHERE s2.output_tokens > 0 GROUP BY m.session_id",
                 [r["id"] for r in srows],

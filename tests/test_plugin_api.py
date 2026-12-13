@@ -175,5 +175,51 @@ class TestEventSummary:
         )
 
 
+# --------------------------------------------------------------------------
+# Peer reasoning-share SQL (issue #7)
+# --------------------------------------------------------------------------
+
+
+class TestPeerReasoningShareSql:
+    def test_sums_all_assistant_messages_per_session(self):
+        import sqlite3
+
+        conn = sqlite3.connect(":memory:")
+        conn.row_factory = sqlite3.Row
+        conn.executescript(
+            """
+            CREATE TABLE sessions (
+                id INTEGER PRIMARY KEY,
+                input_tokens INTEGER,
+                cache_read_tokens INTEGER,
+                output_tokens INTEGER,
+                started_at TEXT
+            );
+            CREATE TABLE messages (
+                session_id INTEGER,
+                role TEXT,
+                reasoning TEXT,
+                reasoning_content TEXT
+            );
+            INSERT INTO sessions VALUES (1, 0, 0, 12, '2026-01-01');
+            INSERT INTO messages VALUES
+                (1, 'assistant', 'abcd', ''),
+                (1, 'assistant', '', 'efgh'),
+                (1, 'assistant', 'ijkl', '');
+            """
+        )
+        row = conn.execute(
+            "SELECT m.session_id AS session_id, SUM(m.mx) AS chars FROM "
+            "(SELECT session_id, MAX(LENGTH(COALESCE(reasoning,'')), "
+            "LENGTH(COALESCE(reasoning_content,''))) AS mx FROM messages "
+            "WHERE role = 'assistant' AND session_id IN (?)) m "
+            "GROUP BY m.session_id",
+            (1,),
+        ).fetchone()
+        conn.close()
+        assert row["chars"] == 12
+        assert row["chars"] // 4 == 3
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))

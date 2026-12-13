@@ -134,7 +134,7 @@ function buildAskPrompt(s) {
       lines.push(
         `- ${t.name}: ${fmtLat(t.latency_p50)} p50 (p90 ${fmtLat(t.latency_p90)}), ~${fmtTokens(
           t.tokens_est,
-        )} tokens total, ~${fmtTokens(t.chars_p50 * 4)}/call`,
+        )} tokens total, ~${fmtTokens(Math.floor(t.chars_p50 / 4))}/call`,
       );
     }
   }
@@ -489,7 +489,7 @@ function ToolRow({ name, count, failed, stats }) {
       ? `${name}: ${count} calls${failed ? `, ${failed} failed` : ""}\n` +
         `latency p50 ${fmtLat(stats.latency_p50)} · p90 ${fmtLat(stats.latency_p90)}\n` +
         `result ~${fmtTokens(stats.tokens_est)} tokens back into context ` +
-        `(p50 ${fmtTokens(stats.chars_p50 * 4)}/call)`
+        `(p50 ${fmtTokens(Math.floor(stats.chars_p50 / 4))}/call)`
       : undefined,
     children: [
       jsxs("div", {

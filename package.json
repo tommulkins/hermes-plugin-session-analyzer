@@ -1,6 +1,6 @@
 {
   "name": "hermes-plugin-session-analyzer",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "private": true,
   "description": "Session Analyzer — Hermes desktop + backend plugin",
   "scripts": {
